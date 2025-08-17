@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VinnyConnect - Premium WiFi Access</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00ff99;
+      --secondary: #00ccff;
+      --tertiary: #9933ff;
+    }
+    
+    /* Animated background with particles */
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      z-index: -2;
+    }
+    
+    /* Particle animation */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background-color: rgba(0, 255, 153, 0.5);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1000px) translateX(1000px);
+        opacity: 0;
+      }
+    }
+    
+    /* Glassmorphism effect with improved contrast */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .glass-card:hover {
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    /* Gradient button with improved animation */
+    .btn-gradient {
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--tertiary));
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(0, 204, 255, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border: none;
+    }
+    
+    .btn-gradient:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 204, 255, 0.5);
+    }
+    
+    .btn-gradient:active {
+      transform: translateY(1px);
+    }
+    
+    .btn-gradient::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    
+    .btn-gradient:hover::after {
+      transform: translateX(100%);
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Plan card styles with improved hover */
+    .plan-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,255,153,0.15), rgba(0,204,255,0.15), rgba(153,51,255,0.15));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .plan-card:hover::before {
+      opacity: 1;
+    }
+    
+    .plan-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary), 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+      transform: scale(1.02);
+    }
+    
+    .plan-card.selected::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary);
+      color: #0f172a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Floating animation for header */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    /* Countdown timer */
+    .countdown {
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    
+    /* QR code container */
+    .qr-container {
+      transition: all 0.3s ease;
+      background: white;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .qr-container:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Speed test indicator */
+    .speed-indicator {
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right, #ff0000, #ffff00, #00ff00);
+      position: relative;
+    }
+    
+    .speed-indicator::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 14px;
+      background: white;
+    }
+    
+    /* Notification styles */
+    .notification {
+      animation: slideIn 0.5s forwards, fadeOut 0.5s forwards 3s;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border-left: 4px solid;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    
+    /* Support button */
+    .support-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    
+    .support-btn:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Voucher input */
+    .voucher-input {
+      position: relative;
+    }
+    
+    .voucher-input input {
+      padding-right: 100px;
+    }
+    
+    .voucher-btn {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      bottom: 4px;
+      padding: 0 12px;
+      border-radius: 6px;
+    }
+    
+    /* Admin panel toggle */
+    .admin-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+    }
+    
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+    
+    .modal-content {
+      max-width: 500px;
+      width: 90%;
+      animation: modalFadeIn 0.3s ease-out;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* WiFi Strength Indicator */
+    .wifi-strength {
+      display: flex;
+      align-items: center;
+    }
+    
+    .wifi-bars {
+      display: flex;
+      align-items: flex-end;
+      height: 20px;
+      margin-right: 8px;
+    }
+    
+    .wifi-bar {
+      width: 4px;
+      margin-right: 2px;
+      background-color: #00ff99;
+      border-radius: 2px;
+    }
+    
+    .wifi-bar:nth-child(1) { height: 5px; }
+    .wifi-bar:nth-child(2) { height: 10px; }
+    .wifi-bar:nth-child(3) { height: 15px; }
+    .wifi-bar:nth-child(4) { height: 20px; }
+    
+    .wifi-weak .wifi-bar:nth-child(3),
+    .wifi-weak .wifi-bar:nth-child(4),
+    .wifi-medium .wifi-bar:nth-child(4) {
+      background-color: #ff9900;
+    }
+    
+    .wifi-weak .wifi-bar:nth-child(3),
+    .wifi-weak .wifi-bar:nth-child(4) {
+      background-color: #ff3333;
+    }
+    
+    /* Connection Celebration */
+    .celebration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1001;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      opacity: 0;
+    }
+    
+    /* Mobile Money Network Selector */
+    .network-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .network-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .network-btn i {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    
+    .network-btn.active {
+      background: rgba(0, 255, 153, 0.2);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    
+    /* Payment Processing Modal */
+    .processing-modal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .processing-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(0, 204, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--secondary);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* USSD Prompt Modal */
+    .ussd-modal {
+      text-align: center;
+    }
+    
+    .ussd-code {
+      font-family: 'Courier New', monospace;
+      font-size: 1.5rem;
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: inline-block;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .support-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .admin-toggle {
+        top: 10px;
+        left: 10px;
+      }
+      
+      .network-selector {
+        flex-direction: column;
+      }
+      
+      .payment-methods {
+        flex-direction: column;
+      }
+      
+      .payment-method {
+        width: 100%;
+      }
+    }
+
+    .language-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .language-toggle i {
+      font-size: 1.2rem;
+    }
+
+    .language-toggle span {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .payment-section {
+      scroll-margin-top: 100px; /* For smooth scroll */
+    }
+  </style>
+</head>
+<body class="text-white min-h-screen flex flex-col font-sans">
+
+  <div class="particles" id="particles"></div>
+
+  <div id="celebration" class="celebration hidden"></div>
+
+  <button id="adminToggle" class="admin-toggle glass-card p-2 rounded-full hidden" title="Admin Panel" data-lang-key="admin-panel-tooltip">
+    <i class="fas fa-cog text-blue-400"></i>
+  </button>
+
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-content glass-card rounded-xl p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-2xl font-bold text-blue-400">
+          <i class="fas fa-user-shield mr-2"></i> <span data-lang-key="admin-panel">Admin Panel</span>
+        </h3>
+        <button id="closeAdminModal" class="text-gray-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block font-semibold text-green-400 mb-2" data-lang-key="connection-stats">Current Connection Stats</label>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card p-3 rounded-lg">
+              <div class="text-xs text-gray-400" data-lang-key="connected-users">Connected Users</div>
+              <div class="text-xl font-bold">24</div>
+            </div>
+            <div class="glass-card p-3 rounded-lg">
+              <div class="text-xs text-gray-400" data-lang-key="bandwidth-usage">Bandwidth Usage</div>
+              <div class="text-xl font-bold">78%</div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block font-semibold text-green-400 mb-2" data-lang-key="generate-voucher">Generate Voucher</label>
+          <div class="flex space-x-2">
+            <select id="voucherType" class="flex-grow bg-gray-800 border border-gray-700 rounded-lg px-3 py-2">
+              <option value="10" data-lang-key="1-hour">1 Hour (10 KES)</option>
+              <option value="19" data-lang-key="2-hours">2 Hours (19 KES)</option>
+              <option value="29" data-lang-key="12-hours">12 Hours (29 KES)</option>
+              <option value="39" data-lang-key="24-hours">24 Hours (39 KES)</option>
+              <option value="200" data-lang-key="1-week">1 Week (200 KES)</option>
+              <option value="600" data-lang-key="1-month">1 Month (600 KES)</option>
+            </select>
+            <button id="generateVoucher" class="btn-gradient px-4 py-2 rounded-lg" data-lang-key="generate">Generate</button>
+          </div>
+          <div id="generatedVoucher" class="mt-3 p-3 bg-gray-800 rounded-lg text-center font-mono text-lg hidden"></div>
+        </div>
+        
+        <div>
+          <label class="block font-semibold text-green-400 mb-2" data-lang-key="system-controls">System Controls</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="restartSystem" class="glass-card p-3 rounded-lg flex items-center justify-center space-x-2 hover:bg-red-900/50">
+              <i class="fas fa-sync-alt"></i>
+              <span data-lang-key="restart">Restart</span>
+            </button>
+            <button id="shutdownSystem" class="glass-card p-3 rounded-lg flex items-center justify-center space-x-2 hover:bg-red-900/50">
+              <i class="fas fa-power-off"></i>
+              <span data-lang-key="shutdown">Shutdown</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="processingModal" class="modal hidden">
+    <div class="modal-content glass-card rounded-xl p-6 processing-modal">
+      <div class="processing-spinner"></div>
+      <h3 class="text-xl font-bold text-green-400 mb-2" data-lang-key="processing-payment">Processing Payment</h3>
+      <p id="processingMessage" class="text-gray-300" data-lang-key="processing-message">Please wait while we process your payment...</p>
+      <div id="ussdPrompt" class="hidden mt-4">
+        <p class="text-sm text-gray-400" data-lang-key="ussd-prompt">Check your phone for a USSD prompt to complete the payment</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="ussdModal" class="modal hidden">
+    <div class="modal-content glass-card rounded-xl p-6 ussd-modal">
+      <i class="fas fa-mobile-alt text-4xl text-blue-400 mb-4"></i>
+      <h3 class="text-xl font-bold text-green-400 mb-2" data-lang-key="complete-payment">Complete Payment on Your Phone</h3>
+      <p class="text-gray-300" data-lang-key="enter-pin">Enter your PIN when prompted to complete the payment</p>
+      <div class="ussd-code" id="ussdCode">*234*1*123456#</div>
+      <button id="doneUssdBtn" class="btn-gradient px-6 py-2 rounded-lg mt-4" data-lang-key="completed-payment">I've Completed Payment</button>
+    </div>
+  </div>
+
+  <a href="https://wa.me/254787730624" class="support-btn" target="_blank" title="Contact Support" data-lang-key="contact-support-tooltip">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <div id="notification" class="fixed top-4 right-4 z-50 hidden"></div>
+
+  <header class="p-6 text-center select-none">
+    <div class="floating inline-block">
+      <div class="flex items-center justify-center space-x-3">
+        <div class="w-14 h-14 rounded-full bg-gradient-to-r from-green-500 via-blue-500 to-purple-600 flex items-center justify-center text-2x l shadow-lg">
+          <i class="fas fa-wifi animate-pulse"></i>
+        </div>
+        <h1 class="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-green-400 via-blue-400 to-purple-400">
+          VinnyConnect
+        </h1>
+      </div>
+    </div>
+    <p class="mt-2 text-blue-300 font-medium" data-lang-key="premium-wifi">Premium High-Speed WiFi Access</p>
+    
+    <div class="mt-4 flex justify-center items-center gap-2">
+      <i class="fas fa-globe text-blue-300"></i>
+      <button id="language-toggle-btn" class="text-blue-300 font-medium underline" data-lang-key="switch-language">Switch to Kiswahili</button>
+    </div>
+
+    <div class="mt-4 max-w-md mx-auto glass-card p-3 rounded-lg">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm font-medium" data-lang-key="connection-speed">Connection Speed</span>
+        <div class="flex items-center">
+          <span id="speedValue" class="text-green-400 font-bold">65 Mbps</span>
+          <div class="wifi-strength ml-3" id="wifiStrength">
+            <div class="wifi-bars">
+              <div class="wifi-bar"></div>
+              <div class="wifi-bar"></div>
+              <div class="wifi-bar"></div>
+              <div class="wifi-bar"></div>
+            </div>
+            <span id="wifiStatus" class="text-xs" data-lang-key="strong">Strong</span>
+          </div>
+        </div>
+      </div>
+      <div class="speed-indicator">
+        <div class="speed-indicator" style="width: 65%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-gray-400 mt-1">
+        <span>0</span>
+        <span>25</span>
+        <span>50</span>
+        <span>75</span>
+        <span>100+ Mbps</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-6 max-w-2xl mx-auto w-full payment-section" id="payment-section">
+
+    <div class="glass-card w-full mb-6 p-3 rounded-lg flex items-center justify-between shadow-md">
+      <div class="flex items-center space-x-2">
+        <div id="connectionStatus" class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+        <span class="font-medium" data-lang-key="connected-to">Connected to VinnyConnect_5G</span>
+      </div>
+      <div class="text-sm text-blue-300">
+        <i class="far fa-clock mr-1"></i>
+        <span id="timer">00:00:00</span>
+      </div>
+    </div>
+
+    <div class="glass-card rounded-xl w-full p-6 space-y-8 shadow-xl">
+
+      <h2 class="text-2xl font-bold text-center text-green-400 select-none" data-lang-key="select-wifi-plan">
+        <i class="fas fa-bolt mr-2"></i>Select Your WiFi Plan
+      </h2>
+
+      <div class="voucher-input">
+        <label for="voucherCode" class="block font-semibold text-purple-400 mb-2 flex items-center" data-lang-key="have-voucher">
+          <i class="fas fa-ticket-alt mr-2"></i> Have a voucher code?
+        </label>
+        <div class="relative">
+          <input
+            type="text"
+            id="voucherCode"
+            placeholder="Enter voucher code"
+            class="w-full rounded-lg px-3 py-3 bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            data-lang-key="enter-voucher-placeholder"
+          />
+          <button id="applyVoucher" class="voucher-btn btn-gradient font-medium" data-lang-key="apply">Apply</button>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="flex border-b border-gray-700">
+          <button class="tab-btn active px-4 py-2 font-medium text-green-400 border-b-2 border-green-400" data-tab="standard">
+            <i class="fas fa-user mr-1"></i> <span data-lang-key="standard">Standard</span>
+          </button>
+          <button class="tab-btn px-4 py-2 font-medium text-blue-400" data-tab="premium">
+            <i class="fas fa-crown mr-1"></i> <span data-lang-key="premium">Premium</span>
+          </button>
+          <button class="tab-btn px-4 py-2 font-medium text-purple-400" data-tab="business">
+            <i class="fas fa-briefcase mr-1"></i> <span data-lang-key="business">Business</span>
+          </button>
+        </div>
+
+        <div id="standard-tab" class="tab-content grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="10" data-duration="1 hour" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">10 KES</span>
+              <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded" data-lang-key="new">NEW</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="1-hour">1 hour unlimited high-speed access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 25 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="19" data-duration="2 hours" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">19 KES</span>
+              <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded" data-lang-key="popular">POPULAR</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="2-hours">2 hours unlimited high-speed access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="29" data-duration="12 hours" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">29 KES</span>
+              <span class="text-xs bg-green-900 text-green-300 px-2 py-1 rounded" data-lang-key="best-value">BEST VALUE</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="12-hours">12 hours unlimited high-speed access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="39" data-duration="24 hours" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">39 KES</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="24-hours">24 hours unlimited high-speed access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="200" data-duration="1 week" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">200 KES</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="1-week">1 week unlimited access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="600" data-duration="1 month" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-green-400">600 KES</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="1-month">1 month unlimited access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-user mr-2"></i>
+                <span>1 device</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="800" data-duration="1 month" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-yellow-400">800 KES</span>
+              <span class="text-xs bg-yellow-900 text-yellow-300 px-2 py-1 rounded" data-lang-key="multi-device">MULTI-DEVICE</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="1-month">1 month unlimited access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 50 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-users mr-2"></i>
+                <span data-lang-key="2-devices">2 devices</span>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div id="premium-tab" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="150" data-duration="3 days" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-purple-400">150 KES</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="3-days">3 days premium access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 100 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-unlock-alt mr-2"></i>
+                <span data-lang-key="priority-bandwidth">Priority bandwidth</span>
+              </div>
+            </div>
+          </label>
+
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="300" data-duration="7 days" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-purple-400">300 KES</span>
+              <span class="text-xs bg-purple-900 text-purple-300 px-2 py-1 rounded" data-lang-key="best-value">BEST VALUE</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="7-days">7 days premium access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 100 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-unlock-alt mr-2"></i>
+                <span data-lang-key="priority-bandwidth">Priority bandwidth</span>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div id="business-tab" class="tab-content hidden grid grid-cols-1 gap-4">
+          <label class="plan-card glass-card rounded-lg p-4 flex flex-col border border-gray-700">
+            <input type="radio" name="plan" value="1000" data-duration="1 month" class="hidden" />
+            <div class="flex justify-between items-start mb-2">
+              <span class="font-bold text-xl text-yellow-400">1,000 KES</span>
+            </div>
+            <p class="text-gray-300 mb-3" data-lang-key="30-days-business">30 days business access</p>
+            <div class="mt-auto">
+              <div class="flex items-center text-sm text-blue-300">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <span>Up to 200 Mbps</span>
+              </div>
+              <div class="flex items-center text-sm text-green-300 mt-1">
+                <i class="fas fa-users mr-2"></i>
+                <span data-lang-key="5-devices">Up to 5 devices</span>
+              </div>
+              <div class="flex items-center text-sm text-purple-300 mt-1">
+                <i class="fas fa-headset mr-2"></i>
+                <span data-lang-key="24-7-support">24/7 priority support</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div id="selectedPlan" class="bg-gradient-to-r from-green-900 to-blue-900 p-4 rounded-lg text-center font-semibold hidden items-center justify-center space-x-2" role="region" aria-live="polite">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span data-lang-key="selected">Selected: <span id="planDuration" class="text-blue-300"></span> for <span id="planAmount" class="text-green-300"></span> KES</span>
+      </div>
+
+      <div class="flex items-center justify-center space-x-4 payment-methods">
+        <button id="mpesaBtn" class="payment-method active px-4 py-2 rounded-lg bg-green-900/50 text-green-300 border border-green-700 flex items-center hover:bg-green-900/70 transition" data-lang-key="pay-mpesa">
+          <i class="fas fa-mobile-alt mr-2"></i> M-Pesa
+        </button>
+        <button id="airtelBtn" class="payment-method px-4 py-2 rounded-lg bg-red-900/50 text-red-300 border border-red-700 flex items-center hover:bg-red-900/70 transition" data-lang-key="pay-airtel">
+          <i class="fas fa-mobile-alt mr-2"></i> Airtel Money
+        </button>
+        <button id="cardBtn" class="payment-method px-4 py-2 rounded-lg bg-blue-900/50 text-blue-300 border border-blue-700 flex items-center hover:bg-blue-900/70 transition" data-lang-key="pay-card">
+          <i class="far fa-credit-card mr-2"></i> Card
+        </button>
+      </div>
+
+      <form id="mpesaForm" class="space-y-6 payment-section" novalidate aria-label="M-Pesa payment form">
+        <div>
+          <label for="phone" class="block font-semibold text-green-400 mb-2 flex items-center" data-lang-key="mpesa-number">
+            <i class="fas fa-mobile-alt mr-2"></i> M-Pesa Number
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <span class="text-gray-400">+254</span>
+            </div>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="7XXXXXXXX"
+              required
+              pattern="[0-9]{9}"
+              class="w-full rounded-lg pl-14 pr-3 py-3 bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+              aria-describedby="phoneError"
+              aria-required="true"
+            />
+          </div>
+          <p id="phoneError" class="text-red-400 mt-1 text-sm flex items-center hidden" role="alert" aria-live="assertive">
+            <i class="fas fa-exclamation-circle mr-1"></i>
+            <span data-lang-key="valid-phone">Please enter a valid 9-digit phone number (without 0 or +254)</span>
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-gradient w-full py-4 rounded-lg text-lg font-bold flex items-center justify-center space-x-2" data-lang-key="pay-mpesa"
+          disabled
+        >
+          <i class="fas fa-lock"></i>
+          <span>Pay with M-Pesa</span>
+        </button>
+
+        <div class="text-center">
+          <p class="text-gray-400 mb-3" data-lang-key="pay-qr">Or pay with M-Pesa QR code</p>
+          <div class="qr-container inline-block p-3 bg-white rounded-lg">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=MPESA_PAY_VINNYCONNECT_254787730624" alt="M-Pesa QR Code" class="w-32 h-32">
+          </div>
+          <p class="text-xs text-gray-500 mt-2" data-lang-key="scan-mpesa">Scan with your M-Pesa app</p>
+        </div>
+      </form>
+
+      <form id="airtelForm" class="space-y-6 hidden" novalidate aria-label="Airtel Money payment form">
+        <div>
+          <label for="airtelPhone" class="block font-semibold text-red-400 mb-2 flex items-center" data-lang-key="airtel-number">
+            <i class="fas fa-mobile-alt mr-2"></i> Airtel Money Number
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <span class="text-gray-400">+254</span>
+            </div>
+            <input
+              type="tel"
+              id="airtelPhone"
+              name="airtelPhone"
+              placeholder="7XXXXXXXX"
+              required
+              pattern="[0-9]{9}"
+              class="w-full rounded-lg pl-14 pr-3 py-3 bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-red-500"
+              aria-describedby="airtelPhoneError"
+              aria-required="true"
+            />
+          </div>
+          <p id="airtelPhoneError" class="text-red-400 mt-1 text-sm flex items-center hidden" role="alert" aria-live="assertive">
+            <i class="fas fa-exclamation-circle mr-1"></i>
+            <span data-lang-key="valid-phone">Please enter a valid 9-digit phone number (without 0 or +254)</span>
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-gradient w-full py-4 rounded-lg text-lg font-bold flex items-center justify-center space-x-2" data-lang-key="pay-airtel"
+          disabled
+        >
+          <i class="fas fa-lock"></i>
+          <span>Pay with Airtel Money</span>
+        </button>
+
+        <div class="text-center">
+          <p class="text-gray-400 mb-3" data-lang-key="pay-qr-airtel">Or pay with Airtel Money QR code</p>
+          <div class="qr-container inline-block p-3 bg-white rounded-lg">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=AIRTEL_PAY_VINNYCONNECT_254787730624" alt="Airtel Money QR Code" class="w-32 h-32">
+          </div>
+          <p class="text-xs text-gray-500 mt-2" data-lang-key="scan-airtel">Scan with your Airtel Money app</p>
+        </div>
+      </form>
+
+      <form id="cardForm" class="space-y-6 hidden" novalidate aria-label="Card payment form">
+        <div class="text-center py-10">
+          <i class="fas fa-credit-card text-4xl text-blue-400 mb-4"></i>
+          <p class="text-gray-400" data-lang-key="card-coming-soon">Credit card payments coming soon!</p>
+        </div>
+      </form>
+    </div>
+    
+    <div class="glass-card w-full mt-6 p-4 rounded-lg">
+      <div class="flex items-center justify-between cursor-pointer" id="helpToggle">
+        <h3 class="font-bold text-blue-400">
+          <i class="fas fa-question-circle mr-2"></i> <span data-lang-key="need-help">Need Help?</span>
+        </h3>
+        <i class="fas fa-chevron-down text-gray-400 transition-transform" id="helpIcon"></i>
+      </div>
+      <div id="helpContent" class="mt-3 hidden space-y-3">
+        <div class="flex items-start space-x-3">
+          <i class="fas fa-phone-alt text-green-400 mt-1"></i>
+          <div>
+            <h4 class="font-semibold" data-lang-key="call-support">Call Support</h4>
+            <p class="text-sm text-gray-400">+254 787 730 624</p>
+          </div>
+        </div>
+        <div class="flex items-start space-x-3">
+          <i class="fab fa-whatsapp text-green-400 mt-1"></i>
+          <div>
+            <h4 class="font-semibold" data-lang-key="whatsapp">WhatsApp</h4>
+            <p class="text-sm text-gray-400" data-lang-key="chat-support">Chat with our support team</p>
+            <a href="https://wa.me/254787730624" class="text-blue-400 text-xs" target="_blank" data-lang-key="start-chat">Click to start chat</a>
+          </div>
+        </div>
+        <div class="flex items-start space-x-3">
+          <i class="fas fa-map-marker-alt text-red-400 mt-1"></i>
+          <div>
+            <h4 class="font-semibold" data-lang-key="location">Location</h4>
+            <p class="text-sm text-gray-400">Nairobi, Kenya</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="p-4 text-center text-gray-500 text-sm">
+    <p>© 2025 VinnyConnect. All rights reserved.</p>
+    <p class="mt-1" data-lang-key="powered-by">Powered by Nexus Technologies</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        "select-wifi-plan": "Select Your WiFi Plan",
+        "have-voucher": "Have a voucher code?",
+        "pay-mpesa": "Pay with M-Pesa",
+        "mpesa-number": "M-Pesa Number",
+        "apply": "Apply",
+        "1-hour": "1 Hour (10 KES)",
+        "2-hours": "2 Hours (19 KES)",
+        "12-hours": "12 Hours (29 KES)",
+        "24-hours": "24 Hours (39 KES)",
+        "1-week": "1 Week (200 KES)",
+        "1-month": "1 Month (600 KES)",
+        "connected-to": "Connected to VinnyConnect_5G",
+        "connection-speed": "Connection Speed",
+        "connected-users": "Connected Users",
+        "bandwidth-usage": "Bandwidth Usage",
+        "generate-voucher": "Generate Voucher",
+        "restart": "Restart",
+        "shutdown": "Shutdown",
+        "processing-payment": "Processing Payment",
+        "complete-payment": "Complete Payment on Your Phone",
+        "enter-pin": "Enter your PIN when prompted to complete the payment",
+        "need-help": "Need Help?",
+        "call-support": "Call Support",
+        "whatsapp": "WhatsApp",
+        "location": "Location",
+        "voucher-applied": "Voucher applied successfully",
+        "payment-successful": "Payment successful",
+        "session-ended": "Your WiFi session has ended",
+        "premium-wifi": "Premium High-Speed WiFi Access",
+        "switch-language": "Switch to Kiswahili",
+        "premium": "Premium",
+        "business": "Business",
+        "3-days": "3 days premium access",
+        "7-days": "7 days premium access",
+        "30-days-business": "30 days business access",
+        "priority-bandwidth": "Priority bandwidth",
+        "5-devices": "Up to 5 devices",
+        "24-7-support": "24/7 priority support",
+        "card-coming-soon": "Credit card payments coming soon!",
+        "pay-airtel": "Pay with Airtel Money",
+        "airtel-number": "Airtel Money Number",
+        "pay-card": "Pay with Card",
+        "pay-qr": "Or pay with M-Pesa QR code",
+        "scan-mpesa": "Scan with your M-Pesa app",
+        "pay-qr-airtel": "Or pay with Airtel Money QR code",
+        "scan-airtel": "Scan with your Airtel Money app",
+        "valid-phone": "Please enter a valid 9-digit phone number (without 0 or +254)",
+        "multi-device": "MULTI-DEVICE",
+        "popular": "POPULAR",
+        "best-value": "BEST VALUE",
+        "new": "NEW",
+        "chat-support": "Chat with our support team",
+        "start-chat": "Click to start chat",
+        "powered-by": "Powered by Nexus Technologies",
+        "processing-message": "Please wait while we process your payment...",
+        "ussd-prompt": "Check your phone for a USSD prompt to complete the payment"
+      },
+      sw: {
+        "select-wifi-plan": "Chagua Mpango Wako wa WiFi",
+        "have-voucher": "Una nambari ya voucher?",
+        "pay-mpesa": "Lipa na M-Pesa",
+        "mpesa-number": "Nambari ya M-Pesa",
+        "apply": "Tumia",
+        "1-hour": "Saa 1 (10 KES)",
+        "2-hours": "Saa 2 (19 KES)",
+        "12-hours": "Saa 12 (29 KES)",
+        "24-hours": "Saa 24 (39 KES)",
+        "1-week": "Wiki 1 (200 KES)",
+        "1-month": "Mwezi 1 (600 KES)",
+        "connected-to": "Imeunganishwa na VinnyConnect_5G",
+        "connection-speed": "Kasi ya Uunganisho",
+        "connected-users": "Watumiaji Waliounganishwa",
+        "bandwidth-usage": "Matumizi ya Bandwidth",
+        "generate-voucher": "Tengeneza Voucher",
+        "restart": "Anzisha Upya",
+        "shutdown": "Zima",
+        "processing-payment": "Inachakata Malipo",
+        "complete-payment": "Kamilisha Malipo kwenye Simu Yako",
+        "enter-pin": "Ingiza PIN yako unapoulizwa ili kukamilisha malipo",
+        "need-help": "Unahitaji Msaada?",
+        "call-support": "Piga Simu kwa Msaada",
+        "whatsapp": "WhatsApp",
+        "location": "Mahali",
+        "voucher-applied": "Voucher imetumiwa kwa mafanikio",
+        "payment-successful": "Malipo yamefanikiwa",
+        "session-ended": "Kipindi chako cha WiFi kimeisha",
+        "premium-wifi": "Ufikiaji wa WiFi wa Kasi ya Juu",
+        "switch-language": "Badili kwa English",
+        "premium": "Premium",
+        "business": "Biashara",
+        "3-days": "Siku 3 ufikiaji wa premium",
+        "7-days": "Siku 7 ufikiaji wa premium",
+        "30-days-business": "Siku 30 ufikiaji wa biashara",
+        "priority-bandwidth": "Bandwidth ya kipaumbele",
+        "5-devices": "Hadi vifaa 5",
+        "24-7-support": "Msaada wa kipaumbele 24/7",
+        "card-coming-soon": "Malipo ya kadi ya mkopo yanakuja hivi karibuni!",
+        "pay-airtel": "Lipa na Airtel Money",
+        "airtel-number": "Nambari ya Airtel Money",
+        "pay-card": "Lipa na Kadi",
+        "pay-qr": "Au lipa na nambari ya QR ya M-Pesa",
+        "scan-mpesa": "Scan na app yako ya M-Pesa",
+        "pay-qr-airtel": "Au lipa na nambari ya QR ya Airtel Money",
+        "scan-airtel": "Scan na app yako ya Airtel Money",
+        "valid-phone": "Tafadhali ingiza nambari ya simu yenye tarakimu 9 iliyo sahihi (bila 0 au +254)",
+        "multi-device": "MULTI-DEVICE",
+        "popular": "POPULAR",
+        "best-value": "BEST VALUE",
+        "new": "NEW",
+        "chat-support": "Ongea na timu ya msaada wetu",
+        "start-chat": "Bofya ili kuanza mazungumzo",
+        "powered-by": "Inaendeshwa na Nexus Technologies",
+        "processing-message": "Tafadhali subiri tunapochakata malipo yako...",
+        "ussd-prompt": "Angalia simu yako kwa maelezo ya USSD ili kukamilisha malipo"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function switchLanguage() {
+      currentLang = currentLang === 'en' ? 'sw' : 'en';
+      document.querySelectorAll('[data-lang-key]').forEach(el => {
+        const key = el.dataset.langKey;
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      const toggleBtn = document.getElementById('language-toggle-btn');
+      toggleBtn.textContent = currentLang === 'en' ? translations.en["switch-language"] : translations.sw["switch-language"];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create particles
+      const particles = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particles.appendChild(particle);
+      }
+
+      // Language toggle
+      document.getElementById('language-toggle-btn').addEventListener('click', switchLanguage);
+
+      // Tab functionality
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'border-b-2', 'border-green-400', 'border-blue-400', 'border-purple-400'));
+          btn.classList.add('active', 'border-b-2');
+          const tab = btn.dataset.tab;
+          btn.classList.add(tab === 'standard' ? 'border-green-400' : tab === 'premium' ? 'border-blue-400' : 'border-purple-400');
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+          document.getElementById(`${tab}-tab`).classList.remove('hidden');
+        });
+      });
+
+      // Plan selection
+      document.querySelectorAll('.plan-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          const radio = card.querySelector('input');
+          radio.checked = true;
+          const duration = radio.dataset.duration;
+          const amount = radio.value;
+          document.getElementById('planDuration').textContent = translations[currentLang][duration];
+          document.getElementById('planAmount').textContent = amount;
+          document.getElementById('selectedPlan').classList.remove('hidden');
+          document.getElementById('mpesaForm button[type="submit"]').disabled = false;
+          document.getElementById('airtelForm button[type="submit"]').disabled = false;
+
+          // Direct to mobile number input
+          const paymentSection = document.getElementById('payment-section');
+          paymentSection.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => {
+            const phoneInput = document.querySelector('#mpesaForm input, #airtelForm input');
+            if (phoneInput) phoneInput.focus();
+          }, 500);
+        });
+      });
+
+      // Payment method toggle
+      document.querySelectorAll('.payment-method').forEach(method => {
+        method.addEventListener('click', () => {
+          document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+          method.classList.add('active');
+          const id = method.id.replace('Btn', 'Form');
+          document.querySelectorAll('form[id$="Form"]').forEach(f => f.classList.add('hidden'));
+          document.getElementById(id).classList.remove('hidden');
+        });
+      });
+
+      // M-Pesa form validation
+      const mpesaForm = document.getElementById('mpesaForm');
+      mpesaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Processing logic...
+      });
+
+      // Similar for Airtel form...
+
+      // Voucher application
+      document.getElementById('applyVoucher').addEventListener('click', () => {
+        // Voucher logic...
+      });
+
+      // Help toggle
+      document.getElementById('helpToggle').addEventListener('click', () => {
+        document.getElementById('helpContent').classList.toggle('hidden');
+      });
+
+      // Admin panel (optional)
+      document.getElementById('adminToggle').addEventListener('click', () => {
+        document.getElementById('adminModal').classList.remove('hidden');
+      });
+
+      // Close admin modal
+      document.getElementById('closeAdminModal').addEventListener('click', () => {
+        document.getElementByIdf('adminModal').classList.add('hidden');
+      });
+
+      // Generate voucher
+      document.getElementById('generateVoucher').addEventListener('click', () => {
+        // Generate code...
+      });
+
+      // Initial language setup
+      switchLanguage();
+    });
+  </script>
+</body>
+  </html>
